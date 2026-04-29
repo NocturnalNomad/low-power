@@ -1,0 +1,2036 @@
+cat > /home/claude/notes_part1.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEVD308L — Low Power VLSI Design | Complete Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --border: #e0ddd6;
+    --accent: #1a1a1a;
+    --accent2: #c0392b;
+    --muted: #6b6560;
+    --code-bg: #f0ede8;
+    --highlight: #fff3cd;
+    --module-colors: #2c3e50, #1a5276, #117a65, #784212, #4a235a, #1b4f72, #1d6a39, #7b241c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--accent);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: #1a1a1a;
+    color: white;
+    padding: 32px 40px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--accent2);
+  }
+  .site-header h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+  .site-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .header-meta {
+    font-size: 12px;
+    color: #888;
+    margin-top: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* LAYOUT */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: #1a1a1a;
+    padding: 24px 0;
+    position: sticky;
+    top: 82px;
+    height: calc(100vh - 82px);
+    overflow-y: auto;
+  }
+  .sidebar-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #555;
+    padding: 0 20px 12px;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 8px;
+  }
+  .sidebar a {
+    display: block;
+    padding: 8px 20px;
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover, .sidebar a.active {
+    color: white;
+    border-left-color: var(--accent2);
+    background: rgba(255,255,255,0.03);
+  }
+  .sidebar .module-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+    padding: 14px 20px 4px;
+    letter-spacing: 0.1em;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    flex: 1;
+    padding: 40px 48px;
+    max-width: 900px;
+  }
+
+  /* MODULE SECTIONS */
+  .module {
+    margin-bottom: 64px;
+    scroll-margin-top: 100px;
+  }
+  .module-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .module-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+  .module-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .module-hours {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* TOPIC SECTIONS */
+  .topic {
+    margin-bottom: 32px;
+  }
+  .topic h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topic h3::before {
+    content: '';
+    width: 4px;
+    height: 16px;
+    background: var(--accent2);
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .topic h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+    color: #333;
+  }
+  .topic p {
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  /* FORMULA BOXES */
+  .formula-box {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid #1a5276;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .formula-box .label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1a5276;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* KEY POINT BOXES */
+  .key-box {
+    background: #fff8e1;
+    border: 1px solid #f9e4a0;
+    border-left: 4px solid #f39c12;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .key-box strong { color: #7d4e00; }
+
+  /* EXAM BOX */
+  .exam-box {
+    background: #fdf0ed;
+    border: 1px solid #f5c6bb;
+    border-left: 4px solid var(--accent2);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .exam-box .exam-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: #eaf4fb;
+    border: 1px solid #aed6f1;
+    border-left: 4px solid #2980b9;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  th {
+    background: #1a1a1a;
+    color: white;
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--code-bg); }
+
+  /* LISTS */
+  ul, ol {
+    padding-left: 20px;
+    margin: 8px 0;
+  }
+  li {
+    margin-bottom: 5px;
+    color: #333;
+  }
+  li::marker { color: var(--accent2); }
+
+  /* POSSIBLE QUESTIONS SECTION */
+  .questions-section {
+    background: #1a1a1a;
+    color: white;
+    border-radius: 6px;
+    padding: 24px;
+    margin-top: 32px;
+  }
+  .questions-section h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+  }
+  .q-item {
+    border-bottom: 1px solid #2a2a2a;
+    padding: 12px 0;
+    font-size: 14px;
+  }
+  .q-item:last-child { border-bottom: none; }
+  .q-item .q-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .q-item .q-marks {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #f39c12;
+    margin-left: 8px;
+  }
+  .q-hint {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* DIVIDER */
+  .module-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    background: #e8e4de;
+    color: #555;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-left: 6px;
+    letter-spacing: 0.05em;
+  }
+  .badge.red { background: #fde3de; color: var(--accent2); }
+  .badge.blue { background: #dbeeff; color: #1a5276; }
+  .badge.green { background: #d5f5e3; color: #117a65; }
+
+  /* CODE */
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12.5px;
+    border: 1px solid var(--border);
+  }
+
+  /* SCROLLBAR */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: #333; }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { padding: 20px; }
+    .module-header { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>BEVD308L &nbsp;·&nbsp; VIT Chennai</h1>
+  <h2>Low Power VLSI Design — Complete Exam Notes</h2>
+  <div class="header-meta">Modules 1–8 &nbsp;|&nbsp; 45 Hours &nbsp;|&nbsp; Faculty: Prof. Anita Angeline A &nbsp;|&nbsp; Textbooks: Ajit Pal · Gary Yeap · Kaushik Roy · LPMM</div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-title">Contents</div>
+
+  <div class="module-tag">Module 1</div>
+  <a href="#m1">Introduction & Power Dissipation</a>
+
+  <div class="module-tag">Module 2</div>
+  <a href="#m2">Power Estimation</a>
+
+  <div class="module-tag">Module 3</div>
+  <a href="#m3">Architecture Level Optimization</a>
+
+  <div class="module-tag">Module 4</div>
+  <a href="#m4">RTL Optimization</a>
+
+  <div class="module-tag">Module 5</div>
+  <a href="#m5">Gate & Circuit Level</a>
+
+  <div class="module-tag">Module 6</div>
+  <a href="#m6">Leakage Power Reduction</a>
+
+  <div class="module-tag">Module 7</div>
+  <a href="#m7">Power Aware Design & UPF</a>
+
+  <div class="module-tag">Exam Prep</div>
+  <a href="#exam-all">All Possible Questions</a>
+  <a href="#formulas">Formula Sheet</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ======== MODULE 1 ======== -->
+<section class="module" id="m1">
+  <div class="module-header">
+    <span class="module-number">Module 01</span>
+    <h2 class="module-title">Introduction to Low Power Design Methods</h2>
+    <span class="module-hours">7 hrs</span>
+  </div>
+
+  <div class="topic">
+    <h3>1.1 Motivation — Why Low Power?</h3>
+    <p>Until recently, performance = speed (MIPS/MFLOPS). In nanometer technology, <strong>power has become the primary constraint</strong> because:</p>
+    <ul>
+      <li>Increasing transistor count (Moore's Law → billions of transistors)</li>
+      <li>Higher operating frequencies</li>
+      <li>Greater device leakage currents at smaller geometries</li>
+      <li>Process parameter variability (affects yield and reliability)</li>
+    </ul>
+    <div class="key-box">
+      <strong>Key fact (ISSCC 2001, Patrick Gelsinger, Intel):</strong> "If nothing changes, chips will produce as much heat as a nuclear reactor." At 10nm, leakage power alone can be 52% of total chip power.
+    </div>
+    <p><strong>Applications driving low power demand:</strong> Smartphones, wearables, IoT sensors, implantable medical devices, data centers (energy cost), electric vehicles.</p>
+    <h4>Power Metrics</h4>
+    <ul>
+      <li><strong>Peak Power:</strong> Maximum instantaneous power — causes interconnect melting, power-line glitches. Critical for reliability.</li>
+      <li><strong>Average Power:</strong> Mean power over time — determines battery life, cooling requirements, packaging cost.</li>
+    </ul>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>1.2 Sources of Power Dissipation in CMOS</h3>
+    <p>Total power has three components:</p>
+    <div class="formula-box">
+      <span class="label">Total Power</span>
+      P_total = P_dynamic + P_static
+      P_dynamic = P_switching + P_short-circuit + P_glitching
+      P_static = P_leakage (subthreshold + gate oxide + junction)
+    </div>
+
+    <h4>A. Switching (Dynamic) Power — Dominant (80–90%)</h4>
+    <p>Caused by charging and discharging the load capacitance at every output transition.</p>
+    <div class="formula-box">
+      <span class="label">Switching Power Formula</span>
+      P_sw = α · C_L · V²_DD · f
+
+      Where:
+        α    = activity factor (probability of 0→1 transition per clock cycle)
+             = α₀→₁ = P(0→1) = 2 · P(0) · P(1)  [for independent inputs]
+        C_L  = total load capacitance (gate + wire + diffusion)
+        V_DD = supply voltage
+        f    = clock frequency
+
+      Energy per transition (0→V_DD): E = C_L · V²_DD
+      (Half stored in capacitor, half dissipated in PMOS transistor)
+    </div>
+    <div class="key-box">
+      <strong>Critical insight:</strong> P ∝ V²_DD — quadratic dependence makes voltage scaling the MOST powerful technique. Reducing V_DD from 5V→1V cuts switching power by 96%.
+    </div>
+
+    <h4>B. Short-Circuit Power</h4>
+    <p>Occurs when input transitions slowly — both NMOS and PMOS are simultaneously ON for a brief interval (V_tn &lt; V_in &lt; V_DD − |V_tp|), creating a direct path from V_DD to GND.</p>
+    <div class="formula-box">
+      <span class="label">Short-Circuit Power (Ajit Pal Eq. 6.7)</span>
+      P_sc = (β/12) · (V_DD − 2V_t)³ · τ · f
+
+      Where:
+        β    = transistor gain (μ·Cox·W/L)
+        V_t  = threshold voltage (assume symmetric: V_tn = |V_tp| = V_t)
+        τ    = input rise/fall time
+        f    = switching frequency
+
+      Key: P_sc ∝ V³_DD (cubic dependence)
+           P_sc = 0 when V_DD ≤ 2V_t (important for ultra-low-voltage design)
+           P_sc minimized by keeping input slope ≈ output slope
+    </div>
+
+    <h4>C. Glitching Power</h4>
+    <p>Spurious transitions at internal nodes due to unequal path delays converging at a gate. A node toggles multiple times before reaching its final stable value. These extra transitions are wasted energy.</p>
+    <div class="info-box">
+      <strong>Glitch example:</strong> If inputs ABC change from 101→000 simultaneously, but paths have different delays, the output may toggle 0→1→0 before settling. Each toggle wastes C_L · V²_DD energy. Glitching can account for up to 15% of dynamic power.
+    </div>
+    <p><strong>Minimization:</strong> Balance path delays, logic restructuring, input reordering.</p>
+
+    <h4>D. Leakage Power (Static) — Growing Problem</h4>
+    <p>Seven leakage mechanisms exist in deep-submicron CMOS (Ajit Pal, Fig 6.17):</p>
+    <table>
+      <tr><th>Mechanism</th><th>Symbol</th><th>Cause</th><th>Dominance</th></tr>
+      <tr><td>Reverse-biased p-n junction</td><td>I₁</td><td>Minority carrier diffusion</td><td>Small</td></tr>
+      <tr><td>Band-to-Band Tunneling (BTBT)</td><td>I₂</td><td>High E-field at drain junction</td><td>Medium (short channel)</td></tr>
+      <tr><td>Subthreshold leakage</td><td>I₃</td><td>V_gs &lt; V_t, weak inversion</td><td><strong>DOMINANT (10–30%)</strong></td></tr>
+      <tr><td>Gate oxide tunneling</td><td>I₄</td><td>Thin oxide (&lt;3nm), Fowler-Nordheim</td><td>Significant at 65nm+</td></tr>
+      <tr><td>Hot carrier injection</td><td>I₅</td><td>High lateral E-field at drain</td><td>Reliability issue</td></tr>
+      <tr><td>Gate-Induced Drain Leakage (GIDL)</td><td>I₆</td><td>Drain overlap, negative V_gs</td><td>Medium</td></tr>
+      <tr><td>Channel punch-through</td><td>I₇</td><td>Short channel, source-drain merge</td><td>At very short L</td></tr>
+    </table>
+    <div class="formula-box">
+      <span class="label">Subthreshold Leakage (BSIM3 model)</span>
+      I_sub = I₀ · exp((V_gs − V_th) / (m · V_T)) · (1 − exp(−V_ds/V_T))
+
+      Where:
+        V_T = kT/q ≈ 26mV at room temperature
+        m   = subthreshold swing coefficient (body effect factor, typically 1.3–1.5)
+        I₀  = process-dependent pre-exponential factor
+
+      Subthreshold slope S = m · kT/q · ln(10) [mV/decade]
+      Ideal: S = 60 mV/decade at 300K (for m=1)
+      Practical: S ≈ 70–100 mV/decade
+
+      Key: I_sub doubles for every ~10°C increase in temperature
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>1.3 Effects of Technology Scaling on Power</h3>
+    <h4>Constant-Field (Dennard) Scaling — ideal case</h4>
+    <p>All dimensions (L, W, t_ox), voltages (V_DD, V_t), and currents scaled by factor S:</p>
+    <table>
+      <tr><th>Parameter</th><th>Scaling Factor</th></tr>
+      <tr><td>Channel length L, width W</td><td>1/S</td></tr>
+      <tr><td>Supply voltage V_DD</td><td>1/S</td></tr>
+      <tr><td>Threshold voltage V_t</td><td>1/S</td></tr>
+      <tr><td>Gate capacitance C_gate</td><td>1/S</td></tr>
+      <tr><td>Drain current I_D</td><td>1/S</td></tr>
+      <tr><td>Power per gate</td><td>1/S²</td></tr>
+      <tr><td>Power density</td><td>Constant (ideal)</td></tr>
+      <tr><td>Delay</td><td>1/S (faster)</td></tr>
+    </table>
+    <div class="key-box">
+      <strong>Reality:</strong> V_DD has NOT scaled proportionally with L (due to noise margins, I/O compatibility). This breaks Dennard scaling → power density increases → "Power Wall". V_t must also not scale too aggressively or leakage explodes exponentially.
+    </div>
+
+    <h4>Short-Channel Effects (SCE) from Scaling</h4>
+    <ul>
+      <li><strong>DIBL (Drain-Induced Barrier Lowering):</strong> Drain field lowers source barrier → reduced V_t, increased subthreshold leakage</li>
+      <li><strong>Channel Length Modulation:</strong> Effective channel shortens with V_DS</li>
+      <li><strong>Punch-Through:</strong> Source and drain depletion regions merge at V_DS &lt; V_PT</li>
+      <li><strong>Narrow Width Effect:</strong> V_t increases as W decreases (fringe fields)</li>
+    </ul>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>1.4 Low Power Design Flow & Figures of Merit</h3>
+    <p>Power optimization is applied at every abstraction level (top-down):</p>
+    <table>
+      <tr><th>Level</th><th>Technique</th><th>Power Reduction Potential</th></tr>
+      <tr><td>System / Algorithm</td><td>Algorithm selection, data representation</td><td>Very high (orders of magnitude)</td></tr>
+      <tr><td>Architecture</td><td>Pipelining, parallelism, DVFS</td><td>High (10–100×)</td></tr>
+      <tr><td>RTL</td><td>Clock gating, bus encoding, precomputation</td><td>Moderate–High (2–10×)</td></tr>
+      <tr><td>Logic / Gate</td><td>Logic restructuring, input ordering, GDI</td><td>Moderate (20–50%)</td></tr>
+      <tr><td>Circuit / Transistor</td><td>Transistor sizing, Vt assignment, MTCMOS</td><td>Moderate (10–40%)</td></tr>
+      <tr><td>Physical / Layout</td><td>Wire sizing, floor planning, clock tree</td><td>Smaller (5–15%)</td></tr>
+    </table>
+    <div class="formula-box">
+      <span class="label">Figures of Merit</span>
+      PDP (Power-Delay Product) = P_avg · t_pd     [units: Joules = energy per operation]
+      EDP (Energy-Delay Product) = P_avg · t²_pd   [units: J·s]
+
+      Lower PDP/EDP = better design.
+      PDP measures energy efficiency.
+      EDP balances energy AND speed — minimized at optimal supply voltage.
+      Optimal V_DD for minimum EDP ≈ 2–3 × V_t (empirically).
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>1.5 FinFET for Low Power</h3>
+    <p>FinFET (Fin Field-Effect Transistor) is the standard transistor structure at 14nm and below, replacing planar MOSFET.</p>
+    <h4>Structure</h4>
+    <ul>
+      <li>Thin silicon fin (3D) acts as the channel</li>
+      <li>Gate wraps around THREE sides of the fin (tri-gate)</li>
+      <li>Source and Drain at the two ends</li>
+    </ul>
+    <h4>Classification</h4>
+    <ul>
+      <li><strong>Shorted Gate (SG-FinFET):</strong> Both gates connected → standard operation, best performance</li>
+      <li><strong>Independent Gate (IG-FinFET):</strong> Gates controlled separately → back gate used to dynamically adjust V_t for leakage control</li>
+    </ul>
+    <h4>Low Power Advantages over Planar</h4>
+    <table>
+      <tr><th>Property</th><th>Planar MOSFET</th><th>FinFET</th></tr>
+      <tr><td>Subthreshold leakage</td><td>High (poor off-state control)</td><td>Very low (3-side gate control)</td></tr>
+      <tr><td>Operating voltage</td><td>Higher</td><td>Lower possible</td></tr>
+      <tr><td>Short-channel effects</td><td>Severe</td><td>Suppressed</td></tr>
+      <tr><td>Subthreshold slope</td><td>&gt;100 mV/dec</td><td>~65 mV/dec (near ideal)</td></tr>
+      <tr><td>Scalability</td><td>Limited</td><td>Excellent (to 5nm+)</td></tr>
+    </table>
+  </div>
+
+  <!-- MODULE 1 EXAM QUESTIONS -->
+  <div class="questions-section">
+    <h3>📝 Possible Exam Questions — Module 1</h3>
+    <div class="q-item">
+      <span class="q-num">Q1.1 <span class="q-marks">[8–10M]</span></span>
+      Derive the expression for total power dissipation of a static CMOS inverter when (i) input is logic HIGH and (ii) input is logic LOW. Consider load capacitance C_L.
+      <div class="q-hint">→ When input=HIGH: NMOS ON, PMOS OFF, output=LOW, no switching. When input=LOW: PMOS ON, NMOS OFF, output=HIGH. Switching occurs only at transitions. Include dynamic + leakage terms.</div>
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q1.2 <span class="q-marks">[8M]</span></span>
+      A 64-bit address bus operates at 2.5V, 1GHz. MSB 32 bits: α=0.1, LSB 32 bits: α=0.5. C_bit = 0.1fF. Calculate total power dissipation.
+      <div class="q-hint">→ P = Σ α_i · C_i · V²_DD · f. MSB: 32 × 0.1 × 0.1fF × (2.5)² × 1GHz. LSB: 32 × 0.5 × 0.1fF × (2.5)² × 1GHz. Sum them.</div>
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q1.3 <span class="q-marks">[8M]</span></span>
+      What are the impacts of change in supply voltage V_DD on the performance of a logic circuit? Reason out your answer.
+      <div class="q-hint">→ P_sw ∝ V², P_sc ∝ V³, delay ∝ 1/(V_DD−V_t)². Lowering V_DD drastically reduces power but increases delay. Need parallelism/pipelining to compensate performance loss.</div>
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q1.4 <span class="q-marks">[5M]</span></span>
+      With a neat diagram, explain the seven leakage mechanisms in deep submicron CMOS. Which is dominant?
+      <div class="q-hint">→ Draw MOSFET cross-section labeling I₁ to I₇. Subthreshold (I₃) is dominant in active mode; BTBT (I₂) important at high V_DS.</div>
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q1.5 <span class="q-marks">[6M]</span></span>
+      Compare FinFET with planar MOSFET from a low power design perspective. Why is FinFET preferred at sub-20nm nodes?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q1.6 <span class="q-marks">[4M]</span></span>
+      Define PDP and EDP. Why is EDP a better figure of merit than PDP for comparing low power designs?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q1.7 <span class="q-marks">[5M]</span></span>
+      Explain Dennard (constant-field) scaling. Why has this scaling broken down in modern technologies?
+    </div>
+  </div>
+</section>
+
+<!-- ======== MODULE 2 ======== -->
+<section class="module" id="m2">
+  <div class="module-header">
+    <span class="module-number">Module 02</span>
+    <h2 class="module-title">Power Estimation</h2>
+    <span class="module-hours">5 hrs</span>
+  </div>
+
+  <div class="topic">
+    <h3>2.1 Signal Modeling for Power Estimation</h3>
+    <p>Instead of full simulation, probabilistic methods characterize signals using two key parameters:</p>
+    <div class="formula-box">
+      <span class="label">Signal Parameters</span>
+      Static Probability:   P(1) = probability signal is logic 1
+                           P(0) = 1 − P(1)
+
+      Transition Density:  D = average number of transitions per unit time [transitions/sec]
+                           = 2 · f · P(0) · P(1)  [for memoryless signal]
+
+      Switching Activity:  α = D/f = 2 · P(0) · P(1)  [transitions per clock cycle]
+                           α₀→₁ = P(0) · P(1)          [specifically 0→1 transitions]
+
+      Note: Activity factor α in power formula = α₀→₁ (only 0→1 charges capacitor)
+    </div>
+    <div class="key-box">
+      <strong>Max switching activity:</strong> α = 0.5 when P(0) = P(1) = 0.5 (equally likely 0 and 1).
+      This is the worst-case for power estimation.
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>2.2 Static Probability Propagation</h3>
+    <p>Given input probabilities, propagate through each gate to find output probability:</p>
+    <div class="formula-box">
+      <span class="label">Probability Propagation Rules (for independent inputs)</span>
+      NOT gate:      P(Z=1) = 1 − P(A=1)
+      AND gate:      P(Z=1) = P(A=1) · P(B=1)
+      OR gate:       P(Z=1) = 1 − P(A=0) · P(B=0) = 1 − (1−P_A)(1−P_B)
+      NAND gate:     P(Z=1) = 1 − P(A=1) · P(B=1)
+      NOR gate:      P(Z=1) = P(A=0) · P(B=0) = (1−P_A)(1−P_B)
+      XOR gate:      P(Z=1) = P(A=1)P(B=0) + P(A=0)P(B=1) = P_A + P_B − 2·P_A·P_B
+
+      General formula:
+        P(Z=1) = Σ (over all minterms of Z) Π P(x_i=1) · Π P(x_j=0)
+
+      Activity at output:
+        α₀→₁ = P(Z=0) · P(Z=1) = [1−P(Z=1)] · P(Z=1)
+    </div>
+
+    <h4>Worked Example — NAND2 gate</h4>
+    <p>Given P(A=1) = 0.4, P(B=1) = 0.6 (independent):</p>
+    <div class="formula-box">
+      P(Z=1) for NAND = 1 − P(A=1)·P(B=1) = 1 − 0.4×0.6 = 1 − 0.24 = 0.76
+      P(Z=0) = 0.24
+      α₀→₁ = P(Z=0)·P(Z=1) = 0.24 × 0.76 = 0.1824
+      P_sw = α₀→₁ · C · V²_DD · f = 0.1824 × C × V²_DD × f
+    </div>
+
+    <h4>Key Switching Activities for Common Gates (equiprobable inputs, P=0.5 each)</h4>
+    <table>
+      <tr><th>Gate</th><th>P(Z=1)</th><th>α₀→₁ = P(0)·P(1)</th></tr>
+      <tr><td>NOT</td><td>0.5</td><td>0.25</td></tr>
+      <tr><td>2-input AND</td><td>0.25</td><td>0.1875</td></tr>
+      <tr><td>2-input OR</td><td>0.75</td><td>0.1875</td></tr>
+      <tr><td>2-input NAND</td><td>0.75</td><td>0.1875</td></tr>
+      <tr><td>2-input NOR</td><td>0.25</td><td>0.1875</td></tr>
+      <tr><td>2-input XOR</td><td>0.5</td><td>0.25</td></tr>
+      <tr><td>3-input AND</td><td>0.125</td><td>0.109</td></tr>
+    </table>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>2.3 Shannon's Decomposition Method</h3>
+    <p>Used to compute probability of complex Boolean functions. Any Boolean function can be decomposed with respect to variable x_i:</p>
+    <div class="formula-box">
+      <span class="label">Shannon's Decomposition</span>
+      f(x₁,...,xₙ) = xᵢ · f|_{xᵢ=1} + x̄ᵢ · f|_{xᵢ=0}
+
+      P(f=1) = P(xᵢ=1) · P(f|_{xᵢ=1} = 1) + P(xᵢ=0) · P(f|_{xᵢ=0} = 1)
+
+      Example: y = ab + cd, with P(a)=P(b)=P(c)=P(d)=0.4
+
+      Expand w.r.t. variable a:
+        y|_{a=1} = b + cd     → P(y|a=1) = P(b) + P(c)P(d) − P(b)P(c)P(d)
+                                          = 0.4 + 0.16 − 0.064 = 0.496
+        y|_{a=0} = cd         → P(y|a=0) = P(c)P(d) = 0.16
+
+      P(y=1) = 0.4 × 0.496 + 0.6 × 0.16
+             = 0.1984 + 0.096 = 0.2944
+    </div>
+
+    <h4>Suppressing Components Method</h4>
+    <p>For y = f(a,b,c,d), find all prime implicants (product terms). Probability of each product term P(term) = product of P(each literal). Then add probabilities, subtract intersections (inclusion-exclusion).</p>
+    <div class="info-box">
+      For y = ab + cd: P(y=1) = P(ab) + P(cd) − P(abcd) = P_a·P_b + P_c·P_d − P_a·P_b·P_c·P_d
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>2.4 Transition Density and Conditional Probability</h3>
+    <h4>Correlated Inputs (Re-convergent Fanout)</h4>
+    <p>Simple independent probability propagation fails when a signal fans out and reconverges (same variable appears at multiple gate inputs). This leads to over-estimation of switching activity.</p>
+    <div class="formula-box">
+      <span class="label">Conditional Probability (Lag-1 Signal Model)</span>
+      Given previous state, transition probabilities:
+        p₀₁ = P(state=1 | previous=0)  [0→1 transition probability]
+        p₁₀ = P(state=0 | previous=1)  [1→0 transition probability]
+
+      Static probability:  P(1) = p₀₁ / (p₀₁ + p₁₀)
+      Transition frequency: f = p₀₁ · P(0) = p₁₀ · P(1) = p₀₁ · p₁₀ / (p₀₁ + p₁₀)
+
+      For memoryless signal (p₀₁ = p₁₀ = P(1)):
+        Frequency f = P(0) · P(1)  →  α = 2·P(0)·P(1)
+    </div>
+
+    <h4>Transition Density Propagation</h4>
+    <p>Transition density D represents toggles per second. For a gate with output Z:</p>
+    <div class="formula-box">
+      D(Z) ≈ Σᵢ |∂Z/∂xᵢ| · D(xᵢ)    [approximate — assumes independence]
+
+      For NOT: D(Z) = D(A)
+      For AND: D(Z) ≈ P(B)·D(A) + P(A)·D(B)
+      For OR:  D(Z) ≈ P(B̄)·D(A) + P(Ā)·D(B)
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>2.5 Power Estimation Using Probabilistic Approach — Full Circuit</h3>
+    <p>For Fig.3 from exam paper: Circuit with 4-input AND feeding an AND-gate output to a final gate, with C_Y = 1000pF, V_DD = 1.2V:</p>
+    <div class="formula-box">
+      <span class="label">Step-by-Step Procedure</span>
+      Given: X1(P=0.2, α=1), X2(P=0.3, α=2), X3(P=0.4, α=3), X4(P=0.2, α=1)
+             (values given as "static probability, transition activity")
+
+      Step 1: Compute P(output of first AND gate):
+        P(Y₁) = P(X1) · P(X2) · P(X3) = 0.2 × 0.3 × 0.4 = 0.024
+
+      Step 2: Compute P(output of second gate, assuming AND with X4):
+        P(Y₂) = P(Y₁) · P(X4) = 0.024 × 0.2 = 0.0048
+
+      Step 3: Activity at Y₂ node:
+        α(Y₂) = 2 × P(Y₂=0) × P(Y₂=1) = 2 × (1−0.0048) × 0.0048 ≈ 0.00954
+
+      Step 4: Power at output node Y with C_Y = 1000pF:
+        P = α(Y) · C_Y · V²_DD · f
+        P = 0.00954 × 1000×10⁻¹² × (1.2)² × f
+
+      (Adjust based on exact circuit topology from the question)
+    </div>
+    <div class="exam-box">
+      <span class="exam-label">⚡ Direct Exam Question (Q2 FAT 2023 style)</span>
+      Estimate the power dissipation using the static and transitional probability values marked in the logic circuit given in Fig.3, considering C_Y = 1000pF and V_DD = 1.2V.
+    </div>
+  </div>
+
+  <!-- MODULE 2 EXAM QUESTIONS -->
+  <div class="questions-section">
+    <h3>📝 Possible Exam Questions — Module 2</h3>
+    <div class="q-item">
+      <span class="q-num">Q2.1 <span class="q-marks">[8M]</span></span>
+      Let P(a)=P(b)=P(c)=P(d)=0.4. Find the output static probability of y = ab + cd by (i) suppressing the components and (ii) Shannon's decomposition method.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q2.2 <span class="q-marks">[8M]</span></span>
+      For a 4-input NAND gate with all inputs having P(x=1)=0.5, compute the static probability and switching activity at the output.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q2.3 <span class="q-marks">[6M]</span></span>
+      Explain transition density. How does transition density propagate through AND, OR, and NOT gates?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q2.4 <span class="q-marks">[8M]</span></span>
+      Two circuits realize the same logical function (Figs.1 and 2 as in exam image). Given P(A)=0.5, P(B)=0.3, P(C)=0.1, P(D)=0.2, identify which circuit has more transitions at the output and justify.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q2.5 <span class="q-marks">[6M]</span></span>
+      What is the problem with probability propagation for circuits with re-convergent fan-out? Explain with an example.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q2.6 <span class="q-marks">[5M]</span></span>
+      Does the toggling of bits at the output node contribute to increased power consumption? Justify with a sequential design example.
+    </div>
+  </div>
+</section>
+
+<!-- ======== MODULE 3 ======== -->
+<section class="module" id="m3">
+  <div class="module-header">
+    <span class="module-number">Module 03</span>
+    <h2 class="module-title">Architecture Level Optimization</h2>
+    <span class="module-hours">8 hrs</span>
+  </div>
+
+  <div class="topic">
+    <h3>3.1 Pipelining for Power Reduction</h3>
+    <p>Key insight: Insert pipeline registers to break the critical path → allows supply voltage to be reduced while maintaining same throughput.</p>
+    <div class="formula-box">
+      <span class="label">Pipelining — Power Analysis</span>
+      Original: Single-stage, critical path delay T_ref, power P_ref = C_ref · V²_ref · f_ref
+
+      After adding k pipeline stages:
+        New critical path delay ≈ T_ref / k
+        → Can reduce V_DD from V_ref to V_new where:
+           V_new satisfies: T_new = T_ref / k  (using delay equation: τ ∝ 1/(V_DD − V_t))
+
+      Power ratio: P_new/P_ref = (C_new/C_ref) · (V_new/V_ref)²
+        Where C_new > C_ref due to added registers (penalty)
+        But V_new « V_ref → net power REDUCTION
+
+      Example (Ajit Pal, 16-bit adder):
+        Without pipeline: V_ref = 5V, T = 20ns
+        With 2-stage pipeline: each stage 10ns, V_new ≈ 3.3V
+        Power ratio ≈ (V_new/V_ref)² = (3.3/5)² = 0.435 → ~56% power reduction
+    </div>
+    <div class="key-box">
+      <strong>Trade-off:</strong> Pipelining adds register overhead (area + extra clock power). Net benefit is largest when voltage reduction factor is large. Works best for throughput-driven designs, not latency-critical ones.
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>3.2 Parallel Processing for Power Reduction</h3>
+    <p>Replicate N copies of the functional unit operating in parallel at reduced frequency → reduce V_DD.</p>
+    <div class="formula-box">
+      <span class="label">Parallel Processing — Power Analysis</span>
+      Original: 1 unit, throughput = 1 result/T, power = P_ref
+
+      With N parallel units:
+        Each unit operates at f_new = f_ref / N
+        → Clock period increases N×, so V_DD can be reduced
+        
+      Power: P_total = N · P_each = N · C_each · V²_new · (f_ref/N)
+                     = C_each · V²_new · f_ref
+
+      For N=2 (and V_new ≈ V_ref/2 approximately):
+        P_total ≈ C_ref · (V_ref/2)² · f_ref = P_ref/4  (75% reduction)
+        But C_each ≈ C_ref (need 2 units), so extra area cost ×2
+
+      Combining parallelism + pipelining:
+        P_parpip = C · V²_new · f,  where V_new can be reduced even further
+        Ajit Pal result: ~90% power reduction possible vs original
+    </div>
+    <div class="info-box">
+      <strong>Multi-core processors</strong> use this principle: 4-core at 0.7V vs 1-core at 1.2V achieves same throughput at ~20% of power. This is why Intel/AMD moved to multi-core after hitting the "power wall" at ~4GHz single-core.
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>3.3 Retiming for Power Reduction</h3>
+    <p>Retiming (Leiserson and Saxe, 1983): Move registers (delay elements) across combinational logic without changing input-output behavior.</p>
+    <h4>Retiming for Power</h4>
+    <ul>
+      <li>Monteiro et al. (1993): Apply retiming to move registers to <em>high switching-activity nodes</em></li>
+      <li>When a register is placed before a high-activity node, that node's transitions are isolated — the register prevents glitches from propagating</li>
+      <li>Result: Reduction in glitching power (can be significant in deep pipelines)</li>
+    </ul>
+    <h4>FIR Filter Retiming Example</h4>
+    <div class="info-box">
+      In a direct-form FIR filter, multiply-accumulate (MAC) nodes may have high switching activity due to coefficient multiplications. By redistributing registers along "diagonal cut-sets" of the data flow graph (DFG), registers are placed closer to high-activity nodes, reducing glitch propagation and overall switching activity by 20–40%.
+    </div>
+    <div class="formula-box">
+      <span class="label">Retiming Condition</span>
+      A register can move forward (retiming) across a node N if:
+        w(e) ≥ 1 for all incoming edges e of N (sufficient registers available)
+
+      After retiming, the critical path must still satisfy timing constraints.
+      Node Transfer Theorem: Register count is conserved in any closed loop.
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>3.4 Multiple Supply Voltage (MSV) Design</h3>
+    <p>Since P ∝ V², running non-critical-path gates at a lower V_DD directly saves power without impacting performance.</p>
+    <h4>Concept</h4>
+    <ul>
+      <li>Identify critical path (timing-critical gates) → assign V_DDH (higher voltage)</li>
+      <li>Non-critical path gates → assign V_DDL (lower voltage)</li>
+      <li>A gate on the non-critical path can tolerate more delay, so use lower V_DD</li>
+    </ul>
+    <div class="formula-box">
+      <span class="label">Dual-V_DD Design</span>
+      Critical path: gates use V_DDH
+      Non-critical: gates use V_DDL (typically 0.6–0.8× V_DDH)
+
+      Typical savings: 30–50% reduction in dynamic power
+      Optimal ratio: V_DDL/V_DDH ≈ 0.6 (empirical; further reduction has diminishing returns)
+
+      Constraint: path delay through low-V_DD gates must fit within slack budget
+    </div>
+
+    <h4>Level Shifters — Challenges in MSV</h4>
+    <p>When a signal crosses from a low-V_DD domain to a high-V_DD domain, a <strong>level shifter</strong> is required.</p>
+    <table>
+      <tr><th>Crossing Direction</th><th>Problem</th><th>Solution</th></tr>
+      <tr><td>Low V_DD → High V_DD</td><td>V_DDL output may turn ON both NMOS and PMOS in high-V_DD gate (short circuit)</td><td>Low-to-High Level Shifter (e.g., DCVSL-based)</td></tr>
+      <tr><td>High V_DD → Low V_DD</td><td>High voltage can stress thin-oxide transistors; V_DDH ≫ V_DDL causes reliability issues</td><td>High-to-Low Level Shifter (simpler — just voltage divider or sized gate)</td></tr>
+    </table>
+    <div class="formula-box">
+      <span class="label">DCVSL Level Shifter (Low→High)</span>
+      Circuit: Two cross-coupled PMOS (connected to V_DDH) + two NMOS input transistors
+      Input:  V_DDL signal (either differential pair)
+      Output: Full-swing V_DDH signal
+      Key: Positive feedback in cross-coupled PMOS ensures full swing
+           Both V_DDH and V_DDL supply rails needed in this domain
+    </div>
+
+    <h4>Level Shifter Placement Rules</h4>
+    <ul>
+      <li>Low-to-High shifters: Place at the boundary of the receiving (high-V_DD) domain</li>
+      <li>High-to-Low shifters: Place at the boundary of the sending (high-V_DD) domain</li>
+      <li>Clock also needs level shifting when crossing domains → clock tree synthesis tool must handle automatically</li>
+    </ul>
+
+    <h4>Other MSV Challenges</h4>
+    <ul>
+      <li><strong>Static Timing Analysis:</strong> Must run STA with both voltage modes for all paths</li>
+      <li><strong>Power Grid:</strong> Multiple power rails increase routing complexity</li>
+      <li><strong>Floor Planning:</strong> Voltage islands (groups of same-V_DD cells) minimize level shifter count</li>
+      <li><strong>Power-Up Sequencing:</strong> V_DDH must ramp before V_DDL or vice versa depending on circuit; reset must follow complete power-up</li>
+      <li><strong>Temperature Inversion:</strong> At very low voltages (&lt;2·V_T), delay DECREASES with temperature (opposite of normal). Must account for in STA.</li>
+    </ul>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>3.5 Dynamic Voltage and Frequency Scaling (DVFS)</h3>
+    <p>Adapts both V_DD and frequency to match workload in real-time. When processor is idle or lightly loaded, reduce both f and V_DD to save cubic power.</p>
+    <div class="formula-box">
+      <span class="label">DVFS Power Savings</span>
+      P = C · V²_DD · f  (ignoring leakage)
+
+      If workload reduces to α fraction:
+        Step 1: Reduce f → f_new = α · f_ref  (linear power reduction)
+        Step 2: Reduce V_DD to minimum for new f: V_new ~ proportional to f
+        → P_new = C · (α·V_ref)² · (α·f_ref) = α³ · P_ref  (CUBIC reduction!)
+
+      Example: Workload = 50% → P_new = (0.5)³ × P_ref = 0.125 × P_ref = 87.5% savings!
+    </div>
+    <h4>Hardware Requirements for DVFS</h4>
+    <ul>
+      <li><strong>Variable Voltage Processor μ(r):</strong> Must operate across V_DD range</li>
+      <li><strong>Variable Voltage Generator V(r):</strong> DC-DC converter (buck converter) adjusting output voltage</li>
+      <li><strong>Variable Frequency Generator f(r):</strong> Phase-Locked Loop (PLL) with programmable divider, Voltage-Controlled Oscillator (VCO)</li>
+      <li><strong>Workload Monitor:</strong> Measures CPU utilization; predicts next interval workload using adaptive FIR filter (LMS algorithm)</li>
+    </ul>
+    <div class="key-box">
+      <strong>Practical constraint:</strong> V_DD cannot go below minimum operating voltage (~0.3–0.5V for standard cells). Quantization of V_DD levels to 10 discrete levels causes &lt;10% degradation vs. continuous scaling.
+    </div>
+  </div>
+
+  <!-- MODULE 3 EXAM QUESTIONS -->
+  <div class="questions-section">
+    <h3>📝 Possible Exam Questions — Module 3</h3>
+    <div class="q-item">
+      <span class="q-num">Q3.1 <span class="q-marks">[8M]</span></span>
+      Elaborate on pipelining and parallel processing as voltage scaling approaches to minimize power consumption. Include mathematical analysis comparing power before and after.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q3.2 <span class="q-marks">[8M]</span></span>
+      In a multi-V_DD SoC, how do you prevent a higher voltage domain affecting a module operating at a lower voltage? Explain with circuit diagram of level shifters (H→L and L→H).
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q3.3 <span class="q-marks">[6M]</span></span>
+      Explain retiming transformation for power reduction. How does it reduce glitching power? Illustrate with a FIR filter example.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q3.4 <span class="q-marks">[6M]</span></span>
+      Explain DVFS with the cubic power-frequency relationship. What hardware components are needed to implement DVFS?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q3.5 <span class="q-marks">[5M]</span></span>
+      In a multi-supply voltage design, list and explain all the challenges that arise beyond simply assigning different voltages to different gates.
+    </div>
+  </div>
+</section>
+
+<!-- ======== MODULE 4 ======== -->
+<section class="module" id="m4">
+  <div class="module-header">
+    <span class="module-number">Module 04</span>
+    <h2 class="module-title">Register Transfer Level (RTL) Optimization</h2>
+    <span class="module-hours">4 hrs</span>
+  </div>
+
+  <div class="topic">
+    <h3>4.1 Clock Gating (CG)</h3>
+    <p>Most impactful RTL technique — prevents clock from reaching flip-flops that are not loading new data, eliminating their dynamic power.</p>
+    <h4>Types of Clock Gating Cells</h4>
+    <table>
+      <tr><th>Type</th><th>Circuit</th><th>Issue</th></tr>
+      <tr><td>AND-based CG</td><td>CLK AND EN → gated clock</td><td>Glitch risk if EN changes during CLK=1</td></tr>
+      <tr><td>OR-based CG</td><td>CLK OR EN̄ → gated clock</td><td>Different enable polarity</td></tr>
+      <tr><td>Latch-based CG (standard)</td><td>Low-active latch on EN + AND gate</td><td>Correct — latch captures EN at rising edge, holds stable during CLK=1 phase</td></tr>
+    </table>
+    <div class="formula-box">
+      <span class="label">Latch-Based Clock Gate (Recommended)</span>
+      Circuit: Active-LOW latch (clk on latch enable) → Q_latch → AND(Q_latch, CLK) → gated_CLK
+
+      Operation:
+        When CLK=0: Latch is transparent → Q_latch samples EN
+        When CLK=1: Latch holds EN value → AND gate produces gated clock
+        Result: Gated clock = CLK AND EN (glitch-free)
+
+      Power saving: When EN=0, gated_CLK=0, no toggle on flip-flop clock pins
+      → saves: α_CLK · C_CLK · V²_DD · f  per cycle when EN=0
+    </div>
+
+    <h4>Three Levels of Clock Gating</h4>
+    <table>
+      <tr><th>Level</th><th>Description</th><th>Savings</th><th>Issues</th></tr>
+      <tr><td><strong>Module-Level CG</strong></td><td>Disable entire block (e.g., FPU when not in use)</td><td>Very high (large power islands)</td><td>Limited opportunity; di/dt spikes on power-up</td></tr>
+      <tr><td><strong>Register-Level CG</strong></td><td>One CG cell shared across multiple registers; EN = "load_enable" signal</td><td>High (20–40% typical)</td><td>Automated insertion by synthesis tools</td></tr>
+      <tr><td><strong>Cell-Level CG</strong></td><td>CG circuit built into standard cell (e.g., clock-gated D flip-flop)</td><td>Moderate</td><td>No sharing, all registers must be pre-designed</td></tr>
+    </table>
+    <div class="key-box">
+      <strong>CG Challenges:</strong> (i) Clock latency — adds delay to clock path. (ii) Clock skew — CG cells have different delay paths. (iii) Clock tree synthesis — CG cells must be placed considering timing. (iv) DFT — CG can block scan paths during test; must bypass. (v) Physical placement — CG cells placed near clock sinks.
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>4.2 Data Gating (Operand Isolation)</h3>
+    <p>Prevent unnecessary input transitions to combinational logic when its output is not being used (output not captured by register).</p>
+    <div class="formula-box">
+      <span class="label">Operand Isolation</span>
+      Original: Adder always computing, result only loaded when S=1
+      → Even when S=0, inputs toggle, adder dissipates switching power uselessly
+
+      With operand isolation: AND gates at adder inputs, enable = S
+      → When S=0: inputs frozen, adder sees no transitions → zero dynamic power
+
+      Cost: AND gate overhead (~10-20% area), but power savings often 40-60%
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>4.3 Bus Encoding Techniques</h3>
+    <p>Reduce switching activity on address/data buses by encoding data before transmission.</p>
+    <h4>A. Gray Code (Non-redundant)</h4>
+    <p>Adjacent values differ by only 1 bit. Effective for sequential addresses (counter, sequential memory access).</p>
+    <div class="formula-box">
+      <span class="label">Gray Code vs Binary — Switching Activity</span>
+      Binary counter (000→001→010...): Average ~N/2 bit transitions per increment
+      Gray code counter:               Exactly 1 bit transition per increment
+
+      Power reduction on address bus ≈ 50-70% for sequential access patterns
+      Limitation: Random jumps (branches) lose the benefit
+    </div>
+
+    <h4>B. One-Hot Encoding (Redundant)</h4>
+    <p>N-bit data encoded to 2^N lines, exactly one line HIGH at a time. Guarantees exactly 2 transitions per word change (one 1→0, one 0→1).</p>
+    <ul>
+      <li>Very low switching activity regardless of data pattern</li>
+      <li>Huge area overhead (exponential line count)</li>
+      <li>Used only when data values are very few (e.g., FSM state encoding)</li>
+    </ul>
+
+    <h4>C. Bus-Inversion (Redundant, +1 bit)</h4>
+    <p>Add one INV (inversion indicator) bit. If transmitting new data would cause more than N/2 bits to flip, invert all data bits and set INV=1. Receiver inverts if INV=1.</p>
+    <div class="formula-box">
+      <span class="label">Bus-Inversion Coding</span>
+      Transmit B[t] = data if Hamming_dist(data, prev_data) ≤ N/2
+      Transmit B[t] = ~data, set INC=1 if Hamming_dist > N/2
+
+      Maximum transitions per cycle = N/2 + 1  (guaranteed)
+      vs. maximum N transitions in worst case for direct coding
+
+      Average reduction: ~25-40% for random data, higher for correlated data
+    </div>
+
+    <h4>D. T0 Encoding (Redundant)</h4>
+    <p>For sequential address streams, add INC signal. If INC=1, all bus lines are frozen and receiver computes address+1 locally. Achieves ZERO transitions for consecutive address streams.</p>
+
+    <h4>Transmitter Design — Actual vs. Complemented Data (Exam Q4)</h4>
+    <div class="exam-box">
+      <span class="exam-label">⚡ Exam Question Q4 (FAT 2023)</span>
+      "In a transmitter to reduce power consumption, is it advisable to send actual data or complemented data? Justify with necessary architectural diagram."
+    </div>
+    <p><strong>Answer:</strong> Depends on the data statistics. If P(1) &gt; 0.5 for most bits, sending the complement reduces activity. The principle: choose whichever has fewer transitions. <strong>Best approach: Bus Inversion Coding</strong> — dynamically choose actual or complement based on Hamming distance to previous word. Architectural diagram shows: data register → XOR with previous word → count 1s → comparator (compare to N/2) → MUX (select actual/complement) → bus → receiver (XOR with INC bit to recover).</p>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>4.4 Precomputation</h3>
+    <p>Compute a simplified "predictor" function using only a subset of inputs. If predictor determines the output early, disable the full computation for that cycle.</p>
+    <div class="formula-box">
+      <span class="label">Precomputation Architecture</span>
+      Full circuit: computes F(A, B) every cycle — high switching activity
+
+      Predictor: g₁(MSB_A, MSB_B) and g₂(MSB_A, MSB_B) — simple logic, few inputs
+
+      If g₁ OR g₂ = 1 (output determined by MSBs alone):
+        → Disable inputs to full circuit (gate with AND)
+        → No switching in rest of circuit this cycle
+
+      Example: N-bit comparator (Gary Yeap p.130)
+        MSBs of A and B determine result when A_n ≠ B_n:
+          g₁ = A_n · B̄_n  (A > B decided)
+          g₂ = Ā_n · B_n  (A < B decided)
+        When g₁ OR g₂ = 1: disable all lower-bit inputs
+        Activity reduction: ~50% of clock cycles disable lower N-1 bits
+        → Power savings proportional to C_lower × f × 0.5
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>4.5 Memory Power Reduction — Word Line Timing</h3>
+    <div class="exam-box">
+      <span class="exam-label">⚡ Exam Q5 (FAT 2023)</span>
+      How is power consumption reduced in a RAM core, considering the timing of the word line during READ/WRITE operation?
+    </div>
+    <p><strong>Key concept:</strong> The word line (WL) pulse width determines how long bit lines are driven. Extended WL activation causes unnecessary bit-line charging/discharging.</p>
+    <h4>Word Line Pulse Minimization</h4>
+    <ul>
+      <li>Narrow the WL pulse to the minimum required for stable sense amplifier operation</li>
+      <li>WL is activated only for the exact duration needed to read/write</li>
+      <li>After sense amplifiers latch data, WL is pulled low immediately</li>
+      <li>Result: Bit lines don't need to be fully discharged every cycle — reduces C_BL × V_DD transitions</li>
+      <li>Savings can be 30–50% of RAM core dynamic power</li>
+    </ul>
+    <h4>Additional Memory Power Techniques</h4>
+    <ul>
+      <li><strong>Half-swing bit lines:</strong> Pre-charge to V_DD/2 instead of V_DD</li>
+      <li><strong>Hierarchical bit lines:</strong> Local BL drives smaller sub-BL, reducing capacitance</li>
+      <li><strong>Selective row activation:</strong> Only activate the row being accessed</li>
+    </ul>
+  </div>
+
+  <!-- MODULE 4 EXAM QUESTIONS -->
+  <div class="questions-section">
+    <h3>📝 Possible Exam Questions — Module 4</h3>
+    <div class="q-item">
+      <span class="q-num">Q4.1 <span class="q-marks">[8M]</span></span>
+      With neat diagrams, explain latch-based clock gating. Discuss the three levels of clock gating granularity with advantages and limitations of each.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q4.2 <span class="q-marks">[8M]</span></span>
+      In a transmitter to reduce power consumption, is it advisable to send actual data or complemented data? Justify, with necessary architectural diagram of bus-inversion coding.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q4.3 <span class="q-marks">[6M]</span></span>
+      Compare Gray coding, one-hot encoding, and bus-inversion coding for reducing bus switching activity. When is each technique most effective?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q4.4 <span class="q-marks">[6M]</span></span>
+      How is power consumption reduced in a RAM core, considering the timing of the word line during READ/WRITE operation? Draw timing diagram.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q4.5 <span class="q-marks">[5M]</span></span>
+      Explain precomputation with the example of a 4-bit comparator. In a 4-bit comparator design, does pre-computation logic facilitate minimizing power consumption? Justify.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q4.6 <span class="q-marks">[5M]</span></span>
+      Explain operand isolation (data gating). How does it differ from clock gating?
+    </div>
+  </div>
+</section>
+
+<!-- ======== MODULE 5 ======== -->
+<section class="module" id="m5">
+  <div class="module-header">
+    <span class="module-number">Module 05</span>
+    <h2 class="module-title">Gate Level and Circuit Level Optimization</h2>
+    <span class="module-hours">6 hrs</span>
+  </div>
+
+  <div class="topic">
+    <h3>5.1 Transistor Variable Re-Ordering (Input Ordering)</h3>
+    <p>For a given logic function, the order of transistors in the pull-down network (PDN) affects both delay and switching activity.</p>
+    <h4>For Power Reduction</h4>
+    <ul>
+      <li>Place the transistor driven by the most frequently switching (highest activity) input <strong>closest to the output node</strong></li>
+      <li>Reason: High-activity input drives a smaller internal node capacitance (only the capacitance at the connection point, not the full PDN stack)</li>
+      <li>This minimizes the switched capacitance at internal nodes</li>
+    </ul>
+    <h4>For Delay Reduction</h4>
+    <ul>
+      <li>Place the latest-arriving input transistor <strong>closest to the output</strong></li>
+      <li>Reason: Latest signal drives the node with the highest capacitance — placing it at output minimizes worst-case delay</li>
+    </ul>
+    <div class="exam-box">
+      <span class="exam-label">⚡ Exam Question</span>
+      To implement Y = ABCD, considering input A has highest switching frequency and output static probability is 0.01 — design 2 static CMOS circuits and justify power optimisation. Also design 2 gate-level configurations.
+      <div class="q-hint">→ Place A closest to output in PDN. Draw CMOS with NMOS stack C_D_B_A (A at top connected to output) vs. A_B_C_D (A at bottom). Calculate switching activity at internal nodes for both.</div>
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>5.2 Logic Restructuring for Switching Activity Reduction</h3>
+    <h4>1. Logic Balancing (Balanced Trees)</h4>
+    <p>Replace a chain (unbalanced tree) with a balanced binary tree. Reduces glitches by ensuring signals arrive at the final gate simultaneously.</p>
+    <div class="info-box">
+      Chain: A AND (B AND (C AND D)) — signal D waits for A, B, C to propagate → glitch risk<br>
+      Balanced: (A AND B) AND (C AND D) — all signals arrive within 1 level of each other
+    </div>
+
+    <h4>2. Reducing Fan-in (Decomposition)</h4>
+    <p>Large fan-in gates have higher internal node capacitances. Decompose into smaller gates (but increases levels → potential glitching tradeoff).</p>
+
+    <h4>3. Signal Gating</h4>
+    <p>Identify conditions that make a gate's output invariant (independent of some inputs) → gate those inputs OFF to prevent unnecessary toggles. This is the same concept as operand isolation but at gate level.</p>
+    <div class="formula-box">
+      <span class="label">Signal Gating Condition</span>
+      For a gate f(x₁, x₂, ..., xₙ):
+      Find conditions on subset of inputs {xᵢ} such that f is independent of remaining inputs {xⱼ}
+
+      Example: For AND gate Z = A · B
+        When A=0: Z=0 regardless of B → gate input B (disable B transitions)
+        Condition: When P(A=0) = P(A) is large, gating B saves (1−P_A)·α_B·C_B power
+
+      Cost: Need logic to detect condition (A=0) — overhead must be less than saving
+    </div>
+
+    <h4>4. Time Multiplexing Resources</h4>
+    <p>Share one hardware unit among multiple operations that don't need it simultaneously. Reduces total capacitance being switched, and allows fewer resources to be active.</p>
+
+    <h4>5. Path Balancing</h4>
+    <p>Add buffer delays to shorter paths so all inputs to a gate arrive simultaneously. Eliminates glitches at that gate.</p>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>5.3 Gate Resizing and Transistor Sizing</h3>
+    <h4>Optimal Sizing Objective</h4>
+    <p>Gate size determines both drive strength (speed) and gate capacitance (power). Oversized gates have large C_in — wasted switching power.</p>
+    <div class="formula-box">
+      <span class="label">Sizing Criteria</span>
+      For minimum power at given delay constraint:
+        Size gates on critical path to just meet timing → no excess current driving
+        Size gates off critical path to minimum → reduces C contribution to previous stage
+
+      Rule of thumb: Size = h_opt = FO4 (Fan-Out of 4) for balanced delay/power
+
+      Elmore Delay (RC model for NAND):
+        t_pHL = 0.69 × (2·R_N) × C_L           [both NMOS pull down]
+        t_pLH = 0.69 × (R_P/2) × C_L            [both PMOS pull up]
+        t_pLH (one PMOS) = 0.69 × R_P × C_L   [worst case]
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>5.4 Logical Effort — Optimal Driver Design</h3>
+    <div class="formula-box">
+      <span class="label">Logical Effort Framework (Sutherland-Sproull)</span>
+      Gate delay: d = f + p = g·h + p
+
+      Where:
+        g = logical effort (gate type specific; measures current delivery vs inverter)
+            g(INV)   = 1
+            g(NAND2) = 4/3
+            g(NAND3) = 5/3
+            g(NOR2)  = 5/3
+            g(NOR3)  = 7/3
+        h = electrical effort = C_out / C_in  (fanout)
+        f = g·h = stage effort
+        p = parasitic delay (internal capacitance)
+            p(INV)   = 1
+            p(NAND2) = 2
+            p(NAND3) = 3
+
+      Path delay: D = Σ(gᵢ·hᵢ + pᵢ) = N·F^(1/N) + Σpᵢ
+
+      Optimal number of stages N (minimize D):
+        Best N such that F^(1/N) ≈ 4 (i.e., each stage effort ≈ 4)
+        → N_opt = log(F) / log(4) ≈ 1.443·ln(F)
+
+      Path effort: F = G·H·B
+        G = product of logical efforts = Π gᵢ
+        H = overall electrical effort = C_out_final / C_in_first
+        B = branching effort
+
+      Minimum delay: D_min = N · F^(1/N) + P  where P = Σpᵢ
+    </div>
+    <div class="key-box">
+      <strong>Design rule:</strong> If each stage effort &lt;4: fewer stages is faster. If path effort F is large (big load), use more stages. Optimal stage effort ≈ e ≈ 2.71 (theoretically) but ~4 in practice due to parasitics.
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>5.5 GDI (Gate Diffusion Input) — Low Power Cell Design</h3>
+    <p>GDI is a cell design technique that implements complex functions with minimal transistor count by directly connecting inputs to the diffusion terminals of CMOS transistors (normally connected to power rails).</p>
+    <h4>Basic GDI Cell Structure</h4>
+    <p>A GDI cell has three inputs: G (gate), P (PMOS source/drain), N (NMOS source/drain) and one output F.</p>
+    <table>
+      <tr><th>G</th><th>P</th><th>N</th><th>F (output)</th><th>Function</th></tr>
+      <tr><td>A</td><td>B</td><td>0</td><td>A̅B + AB̅ = A XOR B ... no, = Ā·B</td><td>F1 (AND variant)</td></tr>
+      <tr><td>A</td><td>1</td><td>B</td><td>A+B</td><td>OR</td></tr>
+      <tr><td>A</td><td>B</td><td>1</td><td>AB̄</td><td>AND complement</td></tr>
+      <tr><td>A</td><td>0</td><td>B</td><td>Ā+B</td><td>—</td></tr>
+      <tr><td>A</td><td>B</td><td>0</td><td>ĀB</td><td>AND-NOT</td></tr>
+      <tr><td>A</td><td>B</td><td>C</td><td>ĀC + AB</td><td>2:1 MUX</td></tr>
+    </table>
+    <div class="key-box">
+      <strong>Advantage:</strong> One GDI cell (2 transistors) can implement functions requiring 6–8 transistors in CMOS. Reduces area AND capacitance → lower power. Trade-off: May produce non-full-swing outputs → needs restoration inverter in some cases (increases transistor count).
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>5.6 FSM Synthesis for Low Power</h3>
+    <h4>State Encoding for Minimum Switching</h4>
+    <p>Assign binary codes to states such that frequently-transitioning state pairs have minimum Hamming distance (fewer bit flips).</p>
+    <div class="formula-box">
+      <span class="label">FSM Power Objective (Ajit Pal Ch.8)</span>
+      Minimize: γ = Σᵢⱼ Tᵢⱼ · D(cᵢ, cⱼ)
+
+      Where:
+        Tᵢⱼ = number of transitions between state Sᵢ and Sⱼ
+        D(cᵢ,cⱼ) = Hamming distance between codes of Sᵢ and Sⱼ
+
+      Algorithm: Use weighted graph where edge weights = transition frequency,
+      assign codes to minimize total weighted Hamming distance.
+      Gray code or One-Hot encoding often preferable to binary.
+    </div>
+
+    <h4>Gated-Clock FSMs</h4>
+    <p>Identify self-loop states (Sᵢ → Sᵢ under some inputs) — in these states, state registers don't change. Apply clock gating when FSM is in idle/self-loop states.</p>
+    <div class="formula-box">
+      Clock gate activation function: F_cg = Σᵢ Self_Sᵢ · Xᵢ
+      (Xᵢ = decoded state variable, Self_Sᵢ = condition for self-loop in state Sᵢ)
+    </div>
+
+    <h4>FSM Partitioning</h4>
+    <p>Decompose large FSM into smaller sub-FSMs. Only active sub-FSM receives clock → inactive ones are clock-gated. Can save 30–50% in FSM power.</p>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>5.7 Approximate Computing for Low Power Adders</h3>
+    <p>Trade accuracy for power/area/speed. Used in error-tolerant applications (image processing, ML, audio/video).</p>
+    <table>
+      <tr><th>Approximate Adder</th><th>Technique</th><th>Error</th><th>Power Saving</th></tr>
+      <tr><td>Truncated Adder</td><td>Ignore LSB bits entirely</td><td>High</td><td>High</td></tr>
+      <tr><td>LOA (Lower-Part OR)</td><td>LSBs computed with OR instead of full adder</td><td>Medium</td><td>High</td></tr>
+      <tr><td>AMA (Approx Mirror Adder)</td><td>Simplified mirror adder cell — fewer transistors</td><td>Low</td><td>Medium</td></tr>
+      <tr><td>Carry Cut-Back</td><td>Limit carry chain length; use prediction</td><td>Low</td><td>Medium–High</td></tr>
+      <tr><td>Speculative Adder</td><td>Predict carry; correct only on mismatch</td><td>Very low</td><td>Medium</td></tr>
+    </table>
+    <div class="formula-box">
+      <span class="label">Error Metrics</span>
+      ER   = Error Rate = (# incorrect outputs) / (total outputs)
+      MED  = Mean Error Distance = E[|exact − approx|]
+      NMED = Normalized MED = MED / (2^N)
+      MRED = Mean Relative Error Distance = E[|exact − approx| / |exact|]
+    </div>
+  </div>
+
+  <!-- MODULE 5 EXAM QUESTIONS -->
+  <div class="questions-section">
+    <h3>📝 Possible Exam Questions — Module 5</h3>
+    <div class="q-item">
+      <span class="q-num">Q5.1 <span class="q-marks">[10M]</span></span>
+      To implement Y = ABCD, the input switching frequency of A is higher compared to others, and the static probability of output is 0.01. (i) Design 2 static CMOS circuits and justify power optimisation. (ii) Design 2 gate-level configurations and justify.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q5.2 <span class="q-marks">[8M]</span></span>
+      Design a circuit to implement F = āb + ac using static CMOS and double pass transistor logic topologies. Compare and contrast various power dissipations in both cases.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q5.3 <span class="q-marks">[8M]</span></span>
+      Design a circuit to implement F = ābc + d̄ with stable differential output and full voltage swing. (Hint: Use DCVSL or static CMOS with complementary outputs.)
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q5.4 <span class="q-marks">[6M]</span></span>
+      Explain logical effort. How can it be used to determine the optimal number of stages for a minimum-delay, minimum-power buffer chain driving a capacitive load?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q5.5 <span class="q-marks">[5M]</span></span>
+      Explain GDI (Gate Diffusion Input) cell design. Show how a 2:1 multiplexer can be realized using a GDI cell. What are its advantages and limitations over standard CMOS?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q5.6 <span class="q-marks">[6M]</span></span>
+      Restructure the circuit in Fig.3 (A,B→D→E→F chain) to impart power reduction. Justify your restructuring using input ordering and path balancing principles.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q5.7 <span class="q-marks">[5M]</span></span>
+      Describe the FSM state encoding technique for minimizing power consumption. Illustrate with two different state assignments for the same machine.
+    </div>
+  </div>
+</section>
+
+<!-- ======== MODULE 6 ======== -->
+<section class="module" id="m6">
+  <div class="module-header">
+    <span class="module-number">Module 06</span>
+    <h2 class="module-title">Leakage Power Reduction</h2>
+    <span class="module-hours">7 hrs</span>
+  </div>
+
+  <div class="topic">
+    <h3>6.1 VTCMOS — Variable Threshold CMOS</h3>
+    <p>Dynamically adjust V_t using reverse body biasing to control subthreshold leakage.</p>
+    <div class="formula-box">
+      <span class="label">Body Effect — Threshold Voltage Control</span>
+      V_th = V_th0 + γ(√(2|φ_F| + |V_sb|) − √(2|φ_F|))
+
+      Active mode: V_sb = 0 → V_th = V_th0 (nominal, for speed)
+      Standby mode: Apply reverse body bias V_sb:
+        For NMOS: V_Bn = −V_B (substrate below GND) → increases V_t → reduces I_sub
+        For PMOS: V_Bp = V_DD + V_B (well above V_DD) → increases |V_t| → reduces I_sub
+
+      Typical: reverse body bias of 0.5V → 10–100× reduction in I_sub
+      Cost: Requires separate body bias voltage generators; well isolation needed
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>6.2 Transistor Stacking (Stack Effect)</h3>
+    <p>When multiple series transistors are all OFF in standby, the leakage through the stack is significantly less than through a single transistor.</p>
+    <div class="formula-box">
+      <span class="label">Stack Effect Mechanism</span>
+      Consider 2 stacked NMOS (gates at 0V):
+        Bottom transistor: source at GND (V_s = 0)
+        Top transistor: source floats to small positive voltage (V_s &gt; 0)
+
+      Effects on top transistor:
+        1. V_gs = 0 − V_s = −V_s < 0  (reduces subthreshold current exponentially)
+        2. V_sb = V_s > 0  (body effect → increases V_th → further reduces current)
+        3. V_ds = V_D − V_s < V_DD  (DIBL effect reduced)
+
+      Combined: Stacking 2 transistors → leakage reduced 10–100×
+      Stacking 3+ → even larger reduction
+
+      Application: For standby, apply input vector that maximizes number of stacked-off transistors (Input Vector Control)
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>6.3 MTCMOS — Multi-Threshold CMOS</h3>
+    <p>Use HIGH-V_t sleep transistors to completely cut off power to LOW-V_t logic blocks during standby.</p>
+    <div class="formula-box">
+      <span class="label">MTCMOS Circuit</span>
+      Structure:
+        Logic gates: LOW-V_t (fast, high leakage, 0.2–0.3V threshold)
+        Sleep transistors: HIGH-V_t (slow but very low leakage, 0.5–0.7V)
+          Header switch: HIGH-V_t PMOS between V_DD and virtual V_DD (VVDD)
+          Footer switch: HIGH-V_t NMOS between virtual GND (VGND) and GND
+
+      Active mode:   Sleep signal = 0 → both switches ON → VVDD≈V_DD, VGND≈0
+                     Logic operates fast (low-V_t gates)
+      Standby mode:  Sleep signal = 1 → switches OFF → VVDD floats down, VGND floats up
+                     Leakage through HIGH-V_t switches is minimal → near-zero total leakage
+
+      Leakage reduction: 1000× or more possible
+      Penalty: Area overhead (sleep transistors), wake-up latency, state loss on power-down
+    </div>
+    <h4>Coarse-Grain vs. Fine-Grain Power Gating</h4>
+    <table>
+      <tr><th>Type</th><th>Granularity</th><th>Switch Size</th><th>Use Case</th></tr>
+      <tr><td>Fine-grain</td><td>Each cell has its own switch (switch-in-cell)</td><td>2–4× cell size</td><td>Maximum flexibility, huge area overhead</td></tr>
+      <tr><td>Coarse-grain</td><td>One or few large switches per block</td><td>Single large transistor</td><td>Processor blocks, memory arrays</td></tr>
+      <tr><td>Global</td><td>All logic shares one virtual ground</td><td>Grid of switches</td><td>Large blocks with single sleep enable</td></tr>
+      <tr><td>Ring-style</td><td>Sleep transistors around perimeter of block</td><td>Distributed</td><td>Good current spreading</td></tr>
+    </table>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>6.4 Power Gating — Detailed Design</h3>
+    <h4>Switch Fabric Design</h4>
+    <ul>
+      <li><strong>Header switch (PMOS):</strong> Between V_DD and virtual V_DD; larger size for same I_ON vs NMOS</li>
+      <li><strong>Footer switch (NMOS):</strong> Between virtual GND and GND; more area-efficient</li>
+      <li>Switch efficiency = I_ON / I_OFF → must be maximized</li>
+      <li>For same drive current: PMOS header = 2.67× more area than NMOS footer</li>
+    </ul>
+
+    <h4>Isolation Cells</h4>
+    <p>Critical: When a block is powered off, its outputs float to unknown voltage. This can cause short-circuit current (crowbar) in the receiving (powered-on) domain.</p>
+    <div class="formula-box">
+      <span class="label">Isolation Cell Types</span>
+      Clamp to 0: ISO = AND gate: F = A AND ISOLN (ISOLN=1 when powered ON, =0 clamps output to 0)
+      Clamp to 1: ISO = OR gate:  F = A OR ISOL  (ISOL=1 when powered OFF, forces output to 1)
+
+      Placement: Isolation cells placed at OUTPUT boundary of power-gated domain
+      Always-ON power: Isolation cells must be powered from always-on supply
+    </div>
+
+    <h4>State Retention</h4>
+    <p>When a block is power-gated, its register contents are lost. State retention preserves critical state.</p>
+    <table>
+      <tr><th>Method</th><th>Mechanism</th><th>Notes</th></tr>
+      <tr><td>Scan Chain</td><td>Before power-down: shift register state out to on-chip/off-chip memory via scan; restore on wake-up</td><td>Minimal area, but long save/restore time</td></tr>
+      <tr><td>Retention Registers</td><td>Balloon flip-flop: main FF + small "shadow" FF. Shadow FF powered from always-ON supply. SAVE signal copies main to shadow; RESTORE copies back</td><td>Area overhead (~50% per bit), fast save/restore</td></tr>
+    </table>
+
+    <h4>Power-Down and Wake-Up Sequence</h4>
+    <div class="formula-box">
+      <span class="label">Power-Down Sequence (in order)</span>
+      1. Stop clock to the block
+      2. Save state (assert SAVE to retention registers)
+      3. Assert isolation control signal (outputs clamped)
+      4. Assert reset to the block
+      5. Assert sleep signal (power gating switch opens)
+
+      <span class="label">Wake-Up Sequence (reverse order)</span>
+      1. De-assert sleep signal (power switch closes → VVDD rises)
+      2. De-assert reset
+      3. Restore state (assert RESTORE to retention registers)
+      4. De-assert isolation signal (outputs released)
+      5. Start clock (glitch-free)
+    </div>
+    <div class="key-box">
+      <strong>Wake-up rush current (ΔI):</strong> When sleep switch turns ON, large inrush current can cause power supply dip. Mitigation: Slew-rate controlled turn-on (gradual enable), staggered wake-up of multiple blocks.
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>6.5 Dual-V_t Assignment (DTCMOS)</h3>
+    <p>Assign HIGH-V_t to gates on non-critical paths (off-critical path can afford more delay) → reduces leakage without sacrificing performance.</p>
+    <div class="formula-box">
+      <span class="label">Dual-Vt Algorithm (Delay-Constrained)</span>
+      1. Initialize all gates with LOW-V_t
+      2. Compute critical path(s)
+      3. Gates on critical path: keep LOW-V_t (needed for speed)
+      4. For gates off critical path: assign HIGH-V_t if timing slack > 0
+         (Depth-first search assigns HIGH-V_t to maximum gates within slack budget)
+      5. Verify timing; iterate
+
+      Result: Gates on critical path = Low-V_t (fast, leaky)
+              Gates off critical path = High-V_t (slower, low leakage)
+
+      Typical: 30–60% reduction in standby leakage for &lt;10% performance penalty
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>6.6 FinFET-Based Leakage Reduction</h3>
+    <ul>
+      <li><strong>IG-FinFET (Independent Gate):</strong> Back gate biased independently to raise V_t in standby mode — similar to VTCMOS but built-in</li>
+      <li><strong>SG-FinFET stacking:</strong> Same stack effect applies; triple-gate structure already suppresses subthreshold leakage better than planar</li>
+      <li>FinFET subthreshold slope ≈ 65 mV/decade vs 80–100 for planar → much lower leakage at same V_t</li>
+    </ul>
+  </div>
+
+  <!-- MODULE 6 EXAM QUESTIONS -->
+  <div class="questions-section">
+    <h3>📝 Possible Exam Questions — Module 6</h3>
+    <div class="q-item">
+      <span class="q-num">Q6.1 <span class="q-marks">[10M]</span></span>
+      How does inclusion of various transistor configurations help in reducing leakage power? Justify with 3 different techniques: (i) transistor stacking, (ii) MTCMOS, (iii) dual-V_t assignment.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q6.2 <span class="q-marks">[8M]</span></span>
+      With a neat circuit diagram, explain coarse-grain and fine-grain power gating. Discuss the design of switch fabric (header/footer switches), isolation cells, and retention registers.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q6.3 <span class="q-marks">[6M]</span></span>
+      Explain the MTCMOS approach. How does it differ from simple high-V_t library use? What are its advantages and limitations?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q6.4 <span class="q-marks">[8M]</span></span>
+      Explain the complete power-down and wake-up sequence for a power-gated block. Why must the sequence be in a specific order? What happens if isolation is de-asserted before state is restored?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q6.5 <span class="q-marks">[6M]</span></span>
+      Explain the transistor stack effect for leakage reduction. Derive why two stacked OFF transistors have lower leakage than a single OFF transistor.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q6.6 <span class="q-marks">[5M]</span></span>
+      In FinFET technology, how does Independent Gate (IG) FinFET configuration help in leakage power reduction compared to Shorted Gate (SG) FinFET?
+    </div>
+  </div>
+</section>
+
+<!-- ======== MODULE 7 ======== -->
+<section class="module" id="m7">
+  <div class="module-header">
+    <span class="module-number">Module 07</span>
+    <h2 class="module-title">Power Aware Design Flow & UPF</h2>
+    <span class="module-hours">6 hrs</span>
+  </div>
+
+  <div class="topic">
+    <h3>7.1 Power Aware Design Flow</h3>
+    <p>Traditional RTL-to-GDSII flow does not capture power management intent. Power-aware flow adds power specification at each stage:</p>
+    <table>
+      <tr><th>Stage</th><th>Power-Aware Activity</th></tr>
+      <tr><td>System / RTL</td><td>Define power intent in UPF; specify power domains, supply voltages, operating modes</td></tr>
+      <tr><td>Synthesis</td><td>Synthesize with UPF; insert level shifters, isolation cells automatically</td></tr>
+      <tr><td>Simulation</td><td>Power-aware simulation: verify behavior when blocks are powered off (UPF-aware sim)</td></tr>
+      <tr><td>Static Timing</td><td>Multi-mode STA: analyze timing in each power state (ON/OFF/low-V_DD)</td></tr>
+      <tr><td>Physical Design</td><td>Power planning: multiple power rails, voltage islands, sleep switch placement</td></tr>
+      <tr><td>Verification</td><td>Formal verification of isolation correctness; power rule checks</td></tr>
+    </table>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>7.2 UPF — Unified Power Format</h3>
+    <p>UPF (IEEE 1801) is an industry-standard format for specifying power intent of a design. It is written in Tcl syntax and consumed by EDA tools.</p>
+    <h4>Why UPF?</h4>
+    <ul>
+      <li>Separates power specification from RTL functionality</li>
+      <li>Enables automatic insertion of level shifters, isolation cells, retention registers</li>
+      <li>Allows power-aware verification and simulation</li>
+      <li>Portable across tools (Synopsys, Cadence, Mentor)</li>
+    </ul>
+
+    <h4>Key UPF Commands</h4>
+    <div class="formula-box">
+      <span class="label">Domain and Supply Commands</span>
+      # Define power domains
+      create_power_domain PD_CORE    ;# default domain
+      create_power_domain PD_GPU     ;# separate domain for GPU block
+
+      # Create supply ports (chip-level I/O)
+      create_supply_port VDD_CORE
+      create_supply_port VDD_GPU
+
+      # Create supply nets (internal wiring of supply)
+      create_supply_net VDD_CORE_NET
+      create_supply_net VGND_GPU
+
+      # Connect supply nets to ports
+      connect_supply_net VDD_CORE_NET -ports {VDD_CORE}
+
+      # Assign primary power/ground to domain
+      set_domain_supply_net PD_CORE -primary_power_net VDD_CORE_NET
+      set_domain_supply_net PD_GPU  -primary_power_net VDD_GPU_NET
+    </div>
+
+    <div class="formula-box">
+      <span class="label">Level Shifter Commands</span>
+      # Specify level shifter strategy
+      set_level_shifter LS_CORE_TO_IO \
+        -domain PD_CORE \
+        -applies_to outputs \
+        -threshold 0.5 \
+        -location boundary
+
+      # Tool automatically inserts appropriate LS cells at domain boundary
+    </div>
+
+    <div class="formula-box">
+      <span class="label">Isolation Strategy</span>
+      # Define isolation for GPU block outputs
+      set_isolation ISO_GPU \
+        -domain PD_GPU \
+        -applies_to outputs \
+        -clamp_value 0 \
+        -isolation_signal pwr_en_n \
+        -isolation_sense low \
+        -location parent  ;# isolation cells in parent (always-ON) domain
+    </div>
+
+    <div class="formula-box">
+      <span class="label">Retention Strategy</span>
+      set_retention RET_GPU \
+        -domain PD_GPU \
+        -retention_power_net VDD_ALWAYS_ON \
+        -save_signal   {save  high} \
+        -restore_signal {restore high}
+      ;# Replace all FFs in PD_GPU with retention flip-flops
+    </div>
+
+    <div class="formula-box">
+      <span class="label">Power Gating (Switch) Commands</span>
+      # Create header power switch
+      create_power_switch PS_GPU \
+        -domain PD_GPU \
+        -input_supply_port  {VDD_CORE} \
+        -output_supply_port {VVDD_GPU} \
+        -control_port       {sleep 1}  ;# sleep=1 → switch OFF
+
+      # Define power states
+      add_power_state PD_GPU.ON \
+        -supply_expr {VDD_CORE == `{FULL_ON, 1.2}'}
+
+      add_power_state PD_GPU.OFF \
+        -supply_expr {VDD_CORE == `{OFF}'}
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>7.3 Power Intent for MSV (Multi-Supply Voltage)</h3>
+    <p>MSV design separates SoC into voltage islands, each operating at its optimal V_DD.</p>
+    <div class="info-box">
+      <strong>Example SoC partitioning:</strong><br>
+      Cache RAMs: 1.2V (timing-critical, maximum performance)<br>
+      CPU core: 1.0V (high performance, but can tolerate slight delay)<br>
+      Peripheral/I/O: 0.8V (low activity, low frequency)
+    </div>
+    <h4>UPF for MSV</h4>
+    <p>Same commands as above — just define multiple power domains with different supply voltages and insert level shifters at all crossings. Key addition: specify voltage value explicitly.</p>
+    <div class="formula-box">
+      create_supply_net VDD_HIGH  ;# 1.2V
+      create_supply_net VDD_MED   ;# 1.0V
+      create_supply_net VDD_LOW   ;# 0.8V
+
+      # Tool checks all paths crossing domains and inserts appropriate level shifters
+      # Type of LS selected based on crossing direction and voltage difference
+    </div>
+
+    <h4>Power Intent for PSO (Power Shut-Off)</h4>
+    <p>PSO = blocks are fully powered down (as opposed to just reduced voltage). UPF defines power states, switches, isolation, and retention as shown in Section 7.2.</p>
+    <div class="exam-box">
+      <span class="exam-label">⚡ Exam Q10 (FAT 2023)</span>
+      "In an IP which supports power gating, what must be included in the packaging for reuse?"
+      <div class="q-hint">
+        Answer: The IP must include: (1) UPF file with power domain definitions, (2) Power State Table (PST) — all valid/invalid power states, (3) Isolation cell specification (clamp values, control signal names), (4) Retention register specification (save/restore protocols), (5) Wake-up timing requirements (min power-up time, current profile), (6) Virtual rail specs (VVDD/VGND), (7) DFT considerations (how to test gated domain), (8) Timing constraints per power state.
+      </div>
+    </div>
+  </div>
+
+  <hr class="module-divider">
+
+  <div class="topic">
+    <h3>7.4 MSV vs PSO Comparison</h3>
+    <table>
+      <tr><th>Feature</th><th>MSV (Multi-Supply Voltage)</th><th>PSO (Power Shut-Off)</th></tr>
+      <tr><td>Target</td><td>Dynamic switching power</td><td>Leakage (static) power</td></tr>
+      <tr><td>Technique</td><td>Multiple V_DD levels; voltage scaling</td><td>Power switch (MTCMOS); cut off supply</td></tr>
+      <tr><td>State preservation</td><td>Logic state maintained</td><td>State LOST — requires retention/restore</td></tr>
+      <tr><td>Level shifters</td><td>Required at domain crossings</td><td>Required + isolation cells</td></tr>
+      <tr><td>UPF commands</td><td>set_level_shifter, create_supply_net</td><td>create_power_switch, set_isolation, set_retention</td></tr>
+      <tr><td>Wake-up latency</td><td>None (always ON)</td><td>Significant (μs to ms)</td></tr>
+      <tr><td>Savings</td><td>30–50% dynamic power</td><td>90–99% leakage in OFF blocks</td></tr>
+      <tr><td>In modern SoCs</td><td>Used together</td><td>Used together</td></tr>
+    </table>
+  </div>
+
+  <!-- MODULE 7 EXAM QUESTIONS -->
+  <div class="questions-section">
+    <h3>📝 Possible Exam Questions — Module 7</h3>
+    <div class="q-item">
+      <span class="q-num">Q7.1 <span class="q-marks">[8M]</span></span>
+      Explain power intent in VLSI design. Write UPF commands to define: (i) two power domains PD_CORE and PD_GPU, (ii) level shifter at their interface, (iii) isolation strategy for PD_GPU, (iv) power switch for PD_GPU.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q7.2 <span class="q-marks">[8M]</span></span>
+      Compare MSV and PSO design approaches. In what scenarios would you combine both in a single SoC design? Give a real-world example.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q7.3 <span class="q-marks">[6M]</span></span>
+      In an IP which supports power gating, what must be included in the packaging for reuse? List at least 6 items and justify each.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q7.4 <span class="q-marks">[6M]</span></span>
+      Explain the necessity of UPF in modern chip design. How does UPF separate power specification from functional specification?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q7.5 <span class="q-marks">[5M]</span></span>
+      Write UPF commands to define a retention strategy for a power-gated domain, specifying save/restore signals. What type of flip-flops are used for retention?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Q7.6 <span class="q-marks">[5M]</span></span>
+      What is a Power State Table (PST)? Why must it be included in the UPF of a power-gating IP? Give an example with ON, OFF, and RETENTION states.
+    </div>
+  </div>
+</section>
+
+<!-- ======== MODULE 8 ======== -->
+<section class="module" id="m8">
+  <div class="module-header">
+    <span class="module-number">Module 08</span>
+    <h2 class="module-title">Contemporary Issues (Guest Lectures)</h2>
+    <span class="module-hours">2 hrs</span>
+  </div>
+  <div class="topic">
+    <p>This module covers guest lectures from industry/R&D. Likely topics based on current trends:</p>
+    <ul>
+      <li>Near-threshold computing (NTC) — operating at V_DD near V_t for minimum energy</li>
+      <li>Approximate computing for AI accelerators</li>
+      <li>3D-IC power delivery challenges</li>
+      <li>Power management in IoT/edge devices</li>
+      <li>AI/ML hardware for energy efficiency (Systolic arrays, sparsity exploitation)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======== FORMULA SHEET ======== -->
+<section class="module" id="formulas">
+  <div class="module-header">
+    <span class="module-number">Quick Ref</span>
+    <h2 class="module-title">Complete Formula Sheet</h2>
+  </div>
+  <div class="formula-box">
+    <span class="label">All Key Formulas — Low Power VLSI</span>
+
+    ── POWER DISSIPATION ──────────────────────────────────────
+    P_total  = α·C_L·V²_DD·f  +  (β/12)·(V_DD−2V_t)³·τ·f  +  I_leak·V_DD
+    P_sw     = α₀→₁ · C_L · V²_DD · f
+    P_sc     = (β/12) · (V_DD − 2V_t)³ · τ · f   (= 0 when V_DD ≤ 2V_t)
+    α        = 2·P(0)·P(1)  [activity factor, memoryless signal]
+    α₀→₁    = P(0)·P(1)    [0-to-1 transitions per cycle]
+    E_trans  = C_L · V²_DD  [energy drawn per 0→V_DD transition]
+
+    ── SUBTHRESHOLD LEAKAGE ───────────────────────────────────
+    I_sub    = I₀ · exp((V_gs − V_th)/(m·V_T)) · (1 − exp(−V_ds/V_T))
+    V_T      = kT/q ≈ 26 mV at 300K
+    S        = m·V_T·ln(10) ≈ 60m mV/decade  (ideal, m=1)
+    V_th(body) = V_th0 + γ(√(2|φ_F|+|V_sb|) − √(2|φ_F|))
+
+    ── SCALING ────────────────────────────────────────────────
+    Constant-field scaling by S: L,W,V → ×(1/S), C → ×(1/S), I_D → ×(1/S)
+    Power per gate → ×(1/S²);  Power density → constant (ideal)
+    Delay → ×(1/S) (faster)
+
+    ── FIGURES OF MERIT ───────────────────────────────────────
+    PDP      = P_avg · t_pd        [Joules — energy efficiency]
+    EDP      = P_avg · t²_pd       [J·s — balances energy and speed]
+
+    ── PROBABILITY ────────────────────────────────────────────
+    P(AND) = P_A · P_B
+    P(OR)  = 1 − (1−P_A)(1−P_B)
+    P(XOR) = P_A + P_B − 2·P_A·P_B
+    P(NAND)= 1 − P_A·P_B
+    P(NOR) = (1−P_A)·(1−P_B)
+    Shannon: P(y) = P_a·P(y|a=1) + P_ā·P(y|a=0)
+
+    ── PIPELINING / PARALLELISM ───────────────────────────────
+    2-stage pipeline: V_new ≈ (V_ref − V_t)/2 + V_t  (approx)
+    P_pipe/P_ref ≈ (V_new/V_ref)²  (ignoring register overhead)
+    DVFS cubic: P ∝ f³ when V ∝ f  →  P_new/P_ref = (f_new/f_ref)³
+
+    ── LOGICAL EFFORT ─────────────────────────────────────────
+    d = g·h + p     [single stage delay]
+    D = N·F^(1/N) + P  [path delay, N stages]
+    F = G·H·B      [path effort]
+    N_opt = log(F)/log(4) ≈ 1.443·ln(F)
+    Optimal stage effort = F^(1/N) ≈ 4
+
+    ── RETIMING CONDITION ─────────────────────────────────────
+    Node N can accept retimed register if w(e) ≥ 1 for all incoming edges
+
+    ── BUS ENCODING ───────────────────────────────────────────
+    Bus inversion: send complement if Hamming_dist(new, prev) > N/2
+    T0: if INC=1, freeze bus; receiver adds stride locally
+    Gray code: adjacent codes differ by 1 bit; 1 transition per count
+
+    ── STACKING ───────────────────────────────────────────────
+    Stack of 2 OFF NMOS: I_leak_stack ≈ I_sub_single / 10-100
+    Cause: V_gs &lt; 0 (floating source), body effect (V_sb &gt; 0), reduced V_ds
+  </div>
+</section>
+
+<!-- ======== ALL POSSIBLE QUESTIONS ======== -->
+<section class="module" id="exam-all">
+  <div class="module-header">
+    <span class="module-number">Master List</span>
+    <h2 class="module-title">All Possible Exam Questions</h2>
+  </div>
+
+  <div class="questions-section">
+    <h3>📝 Master Question Bank — All Modules</h3>
+
+    <div class="q-item">
+      <span class="q-num">Bus Power Calculation <span class="q-marks">[8M — CAT type]</span></span>
+      A 64-bit address bus at 2.5V, 1GHz. MSB 32 bits: α=0.1; LSB 32 bits: α=0.5. Capacitance = 0.1fF/bit. Find power.
+      <div class="q-hint">→ P_MSB = 32 × 0.1 × 0.1×10⁻¹⁵ × 6.25 × 10⁹ = 2μW. P_LSB = 32×0.5×0.1×10⁻¹⁵×6.25×10⁹ = 10μW. Total = 12μW.</div>
+    </div>
+    <div class="q-item">
+      <span class="q-num">V_DD Impact on Performance <span class="q-marks">[8M]</span></span>
+      What are the impacts of changing V_DD on: (i) switching power, (ii) short-circuit power, (iii) delay, (iv) leakage, (v) noise margin?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Shannon Decomposition + Suppression <span class="q-marks">[8M]</span></span>
+      P(a)=P(b)=P(c)=P(d)=0.4. Find P(y=1) for y = ab + cd by both methods.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Circuit Transition Count <span class="q-marks">[8M]</span></span>
+      Two circuits in Fig.1 (NAND chain) and Fig.2 (balanced tree) implement same function. P(A)=0.5, P(B)=0.3, P(C)=0.1, P(D)=0.2. Which has more output transitions?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Glitch Power + Circuit Restructure <span class="q-marks">[8M]</span></span>
+      Restructure the circuit A&B → D (AND), D&C → E (AND), E → F (NOT) for minimum power. Show before and after, justify using input ordering and balanced tree.
+    </div>
+    <div class="q-item">
+      <span class="q-num">F = āb + ac: CMOS vs PTL <span class="q-marks">[8M — CAT type]</span></span>
+      Design using (i) static CMOS (draw PMOS pull-up + NMOS pull-down network), (ii) double pass-transistor logic. Compare power dissipation and transistor count.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Y = ABCD, A is high activity <span class="q-marks">[8M — CAT type]</span></span>
+      (i) 2 static CMOS circuits — one with A at bottom, one with A at top of PDN. Calculate internal node switching. (ii) 2 gate-level: NAND decomposition options.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Output Toggling → Power <span class="q-marks">[5M]</span></span>
+      Does toggling at output node increase power? Yes. Explain with D flip-flop example: when Q toggles every clock cycle vs. when it is held steady.
+    </div>
+    <div class="q-item">
+      <span class="q-num">All 7 Leakage Mechanisms <span class="q-marks">[8M]</span></span>
+      Draw MOSFET cross-section, label all 7 leakage currents I₁–I₇ with arrows, explain each mechanism and state which dominates.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Pipelining + Parallelism Power Math <span class="q-marks">[8M]</span></span>
+      Original adder: V=3V, C=5pF, f=100MHz, α=0.5. After 2-stage pipelining, V_new=2V. After 2 parallel units with V_new=1.8V. Calculate power in all three cases.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Level Shifters: Types + Circuits <span class="q-marks">[8M]</span></span>
+      Draw and explain (i) High-to-Low level shifter, (ii) Low-to-High level shifter using DCVSL. Where are they placed in multi-voltage domains?
+    </div>
+    <div class="q-item">
+      <span class="q-num">MTCMOS Approach <span class="q-marks">[8M]</span></span>
+      Explain MTCMOS. Draw circuit of NAND gate with header and footer sleep transistors. What are coarse grain vs. fine grain power gating? What is the wake-up penalty?
+    </div>
+    <div class="q-item">
+      <span class="q-num">UPF Commands <span class="q-marks">[8M]</span></span>
+      Write complete UPF for a 2-domain SoC: PD_CORE (1.2V, always ON) and PD_GPU (0.8V, can be shut off). Include all required commands.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Power Gating IP Reuse Checklist <span class="q-marks">[8M]</span></span>
+      List and explain everything that must be included in a power-gating-capable IP package for another team to integrate it correctly.
+    </div>
+    <div class="q-item">
+      <span class="q-num">FSM State Encoding for Low Power <span class="q-marks">[6M]</span></span>
+      Given state machine with transitions: S0→S1 (100×), S0→S2 (10×), S1→S0 (80×), S2→S3 (50×). Show two different encodings and calculate γ for each.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Logical Effort: Buffer chain <span class="q-marks">[6M]</span></span>
+      Unit inverter driving C_out = 64·C_in. Find optimal number of stages and delay using logical effort. Given p(INV)=1, g(INV)=1.
+    </div>
+    <div class="q-item">
+      <span class="q-num">Memory word line timing <span class="q-marks">[6M]</span></span>
+      Draw SRAM cell with word line and bit lines. Show timing diagram of WL, BL, BLB during READ. How does pulse narrowing reduce power?
+    </div>
+    <div class="q-item">
+      <span class="q-num">Dual-Vt Assignment Algorithm <span class="q-marks">[6M]</span></span>
+      Explain the algorithm for delay-constrained dual-Vt assignment. Given a circuit with critical and non-critical paths, show which gates get high-Vt.
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+  // Sidebar active highlighting
+  const sections = document.querySelectorAll('.module');
+  const navLinks = document.querySelectorAll('.sidebar a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector(`.sidebar a[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '-80px 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
